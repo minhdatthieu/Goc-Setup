@@ -5,7 +5,7 @@ function Navbar({ isLoggedIn, username, onOpenLogin, onLogout }) {
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
       <div className="container">
         <a className="navbar-brand fw-bold" href="#home">
-          TechStore - Giới Thiệu Sản Phẩm
+          Góc Setup - Giới Thiệu Sản Phẩm
         </a>
         <div className="d-flex align-items-center">
           {isLoggedIn ? (

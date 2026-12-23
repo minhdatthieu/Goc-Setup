@@ -81,7 +81,7 @@ async function loginRequired(req, res, next) {
   next();
 }
 
-// ==================== API XÁC THỰC (LOGIN / LOGOUT) ====================
+//API XÁC THỰC (LOGIN / LOGOUT)
 
 app.post('/api/login', async (req, res) => {
   const { username, password } = req.body;
@@ -110,9 +110,9 @@ app.post('/api/logout', async (req, res) => {
   return res.status(200).json({ message: 'Đăng xuất thành công!' });
 });
 
-// ==================== API QUẢN LÝ SẢN PHẨM (CRUD) ====================
+//API QUẢN LÝ SẢN PHẨM (CRUD)
 
-// 1. READ: Lấy danh sách toàn bộ sản phẩm
+//Lấy danh sách toàn bộ sản phẩm
 app.get('/api/products', async (req, res) => {
   try {
     const ids = await client.sMembers('products:ids');
@@ -131,7 +131,7 @@ app.get('/api/products', async (req, res) => {
   }
 });
 
-// 2. READ: Lấy thông tin chi tiết 1 sản phẩm theo ID
+//Lấy thông tin chi tiết 1 sản phẩm theo ID
 app.get('/api/products/:id', async (req, res) => {
   const pid = req.params.id;
   const exists = await client.sIsMember('products:ids', pid);
@@ -143,7 +143,7 @@ app.get('/api/products/:id', async (req, res) => {
   return res.status(200).json(productData);
 });
 
-// 3. CREATE: Thêm mới một sản phẩm (Yêu cầu đăng nhập)
+//Thêm mới một sản phẩm (Yêu cầu đăng nhập)
 app.post('/api/products', loginRequired, async (req, res) => {
   const { name, price, category, image, description } = req.body;
   if (!name || !price) {
@@ -169,7 +169,7 @@ app.post('/api/products', loginRequired, async (req, res) => {
   });
 });
 
-// 4. UPDATE: Cập nhật thông tin sản phẩm (Yêu cầu đăng nhập)
+//Cập nhật thông tin sản phẩm (Yêu cầu đăng nhập)
 app.put('/api/products/:id', loginRequired, async (req, res) => {
   const pid = req.params.id;
   const exists = await client.sIsMember('products:ids', pid);
